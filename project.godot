@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-run/main_scene="res://Scenes/MainMenu.tscn"
+run/main_scene="uid://c1e3rsmy50g4r"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 

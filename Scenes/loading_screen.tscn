@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://c1e3rsmy50g4r"]
+
+[ext_resource type="Script" uid="uid://cdieq6vfceflk" path="res://Scenes/LoadingScreen.gd" id="1_nfm0g"]
+[ext_resource type="Texture2D" uid="uid://bqrvcdu3bgu4" path="res://assets/ui/LoadingGodot.png" id="2_fayou"]
+[ext_resource type="Texture2D" uid="uid://b6ajt8mf2p6ta" path="res://assets/ui/Logo_Godot.png" id="3_1godw"]
+
+[sub_resource type="Animation" id="Animation_yisgd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gegoj"]
+resource_name = "fade"
+step = 0.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Background:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.21, 0.38),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_m2hk5"]
+_data = {
+&"RESET": SubResource("Animation_yisgd"),
+&"fade": SubResource("Animation_gegoj")
+}
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=1611750415]
+script = ExtResource("1_nfm0g")
+
+[node name="Background" type="TextureRect" parent="." unique_id=645093997]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_fayou")
+
+[node name="Logo" type="TextureRect" parent="." unique_id=112216308]
+offset_left = 437.0
+offset_top = 176.0
+offset_right = 838.0
+offset_bottom = 575.0
+texture = ExtResource("3_1godw")
+expand_mode = 1
+
+[node name="text_loading" type="Label" parent="." unique_id=1850537743]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0.12156863, 0.35686275, 1)
+theme_override_font_sizes/font_size = 28
+text = "Loading..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1109030963]
+libraries/ = SubResource("AnimationLibrary_m2hk5")
