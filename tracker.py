@@ -10,6 +10,7 @@ HOST = "127.0.0.1"
 PORT = 5050
 
 HEADLESS = "--headless" in sys.argv
+#HEADLESS = False
 
 mp_hands = mp.solutions.hands
 if not HEADLESS:
